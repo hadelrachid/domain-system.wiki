@@ -4,7 +4,7 @@
 
 # 🇧🇷 Bem-vindo ao Domain-System (Cockpit) 🚀
 
-O **Domain-System** não é apenas um sistema de clínica. Ele é um autêntico **Sistema Operacional Web** (CMS / Framework Universal). O "pacote de clínica médica" é apenas um exemplo do que ele pode rodar. É uma plataforma **Event-Driven (Orientada a Eventos)** altamente modular, resiliente e desenhada sob os rigorosos princípios da arquitetura **SOLID**. 
+O **Domain-System** não é apenas um sistema de sistema. Ele é um autêntico **Sistema Operacional Web** (CMS / Framework Universal). O "pacote de sistema médica" é apenas um exemplo do que ele pode rodar. É uma plataforma **Event-Driven (Orientada a Eventos)** altamente modular, resiliente e desenhada sob os rigorosos princípios da arquitetura **SOLID**. 
 
 Inspirado nas engrenagens de grandes ecossistemas (como o WordPress e sistemas operacionais de missão crítica), o projeto foi concebido para ser altamente escalável, permitindo que componentes sejam conectados ou desconectados em tempo real sem afetar o núcleo do sistema.
 
@@ -15,7 +15,7 @@ Inspirado nas engrenagens de grandes ecossistemas (como o WordPress e sistemas o
 A arquitetura do Domain-System é dividida em três pilares principais:
 
 ### 1. O Kernel (SystemAdmin) e o Event Dispatcher
-No coração do sistema, não existe regra de negócio (Pacientes, Prontuários, Finanças). O Kernel atua puramente como um **Sistema Operacional**. Sua principal ferramenta é o **Event Dispatcher** (Despachante de Eventos).
+No coração do sistema, não existe regra de negócio (usuários, Prontuários, Finanças). O Kernel atua puramente como um **Sistema Operacional**. Sua principal ferramenta é o **Event Dispatcher** (Despachante de Eventos).
 - O Kernel não chama os módulos. Ele apenas "grita" eventos no sistema (ex: `router.register`, `admin.menu`, `appointment.created`).
 - Os módulos (Plugins), que estão "escutando" essas frequências, reagem e injetam seus dados no Kernel. Isso garante **desacoplamento absoluto**.
 
@@ -25,7 +25,7 @@ Os plugins são independentes, injetam suas próprias rotas, menus e escutam eve
 - **Injeção de Dependências (DIP):** Os módulos usam Containers e Contratos (Interfaces) para realizar o "trabalho sujo" com o banco de dados via Padrão Repository (Ex: `WhatsAppProviderInterface`). O controlador nunca toca no banco de dados diretamente.
 
 ### 3. A Régua de Extensão (Plugin Pack)
-Pensando na escalabilidade ilimitada, o sistema adotou a filosofia da "Régua de Extensão" (Hub). Em vez de entupir o Menu Principal do Kernel com dezenas de botões, o sistema prevê "Pacotes" (como o `clinic_pack`). O Pacote se conecta ao Kernel e, por sua vez, fornece *sub-tomadas* para os módulos médicos (Médicos, Pacientes, Histórico), organizando tudo em submenus elegantes.
+Pensando na escalabilidade ilimitada, o sistema adotou a filosofia da "Régua de Extensão" (Hub). Em vez de entupir o Menu Principal do Kernel com dezenas de botões, o sistema prevê "Pacotes" (como o `clinic_pack`). O Pacote se conecta ao Kernel e, por sua vez, fornece *sub-tomadas* para os módulos administradors (administradors, usuários, Histórico), organizando tudo em submenus elegantes.
 
 ---
 
@@ -35,7 +35,7 @@ Como um sistema de saúde lida com dados críticos, implementamos ferramentas de
 
 ### O Disjuntor (Circuit Breaker)
 Se um plugin sofre um erro fatal (Ex: estouro de memória ou dependência corrompida), o sistema não tela branco. O **Disjuntor** entra em ação, captura o *Fatal Error*, joga o erro para o Painel de Supervisão e **Desativa o plugin problemático automaticamente**, permitindo que o resto do hospital continue funcionando perfeitamente.
-- **Efeito Cascata:** Se o módulo "Pacientes" depender do módulo "Auth", e o "Auth" cair, o disjuntor entende a árvore de dependências e ejeta o "Pacientes" em cascata, salvando o boot do servidor.
+- **Efeito Cascata:** Se o módulo "usuários" depender do módulo "Auth", e o "Auth" cair, o disjuntor entende a árvore de dependências e ejeta o "usuários" em cascata, salvando o boot do servidor.
 
 ### A Escotilha de Emergência (Emergency Hatch)
 Caso uma falha de energia ocorra no núcleo de segurança (`Auth`), ativando o Disjuntor, os administradores não ficam trancados para fora. O Kernel ativa a **Rota de Fuga**. Ao acessar a URL, uma tela de terminal verde de emergência se abre, solicitando a `APP_KEY` do servidor, permitindo acesso provisório (Modo de Segurança) para o administrador religar os disjuntores.
@@ -47,11 +47,17 @@ Para manter os princípios **SOLID** (Single Responsibility Principle) e evitar 
 
 ---
 
-## 📖 Como navegar na Wiki
-*(Aqui você pode criar sub-páginas, por exemplo:)*
-- **1. Guia do Desenvolvedor:** Como criar um Plugin do zero.
-- **2. Entendendo o Injetor de Dependências.**
-- **3. Como conectar uma IA via API (Hooks e Eventos).**
+## 📖 Como navegar (Links e Documentação Oficial)
+A documentação principal do sistema evoluiu e agora está centralizada em nossa pasta `docs/`. Recomendamos fortemente a leitura da arquitetura **OS 2.0**:
+
+- 🚀 **[Guia Interativo de Extensões (Temas e Plugins)](../docs/tutorial-dev.html)** - O novo padrão de Injeção de Dependências.
+- 📜 **[Manifesto do Contrato do Sistema](../docs/01-o-contrato-do-sistema.html)** - Por que abandonamos o Padrão WordPress.
+- 🤖 **[O Ciclo de Confiança Verificável (IA)](../docs/architecture/01-ciclo-de-confianca-verificavel.html)** - Como preparamos o terreno para a Inteligência Artificial.
+- ⚡ **[O Disjuntor (Circuit Breaker)](Disjuntor-Circuit-Breaker.md)**
+- 🚪 **[A Escotilha de Emergência](Emergency-Hatch.md)**
+- 🛑 **[O Porteiro Global (ACL)](Global-Gatekeeper.md)**
+
+---
 
 The **Domain-System** is not just a clinic management system. It is a genuine **Web Operating System** (Universal CMS / Framework). The "clinic pack" is just one example of what it can run. It is a highly modular, resilient, **Event-Driven** platform designed under strict **SOLID** architecture principles.
 
@@ -96,8 +102,13 @@ To maintain **SOLID** principles (Single Responsibility Principle) and avoid spa
 
 ---
 
-## 📖 How to navigate the Wiki
-*(Here you can link to sub-pages, for example:)*
-- **1. Developer's Guide:** How to create a Plugin from scratch.
-- **2. Understanding the Dependency Injector.**
-- **3. How to connect an AI via API (Hooks and Events).**
+## 📖 How to navigate (Links and Official Docs)
+The main system documentation has evolved and is now centralized in our `docs/` folder. We strongly recommend reading about the **OS 2.0** architecture:
+
+- 🚀 **[Interactive Extension Guide (Themes & Plugins)](../docs/tutorial-dev.html)** - The new Dependency Injection standard.
+- 📜 **[System Contract Manifesto](../docs/01-o-contrato-do-sistema.html)** - Why we abandoned the WordPress Pattern.
+- 🤖 **[The Verifiable Trust Cycle (AI)](../docs/architecture/01-ciclo-de-confianca-verificavel.html)** - How we paved the way for Artificial Intelligence.
+- ⚡ **[The Circuit Breaker](Disjuntor-Circuit-Breaker.md)**
+- 🚪 **[The Emergency Hatch](Emergency-Hatch.md)**
+- 🛑 **[The Global Gatekeeper (ACL)](Global-Gatekeeper.md)**
+
