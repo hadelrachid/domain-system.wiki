@@ -1,114 +1,82 @@
-> 🇧🇷 [Ler em Português](#-bem-vindo-ao-domain-system-cockpit-) | 🇺🇸 [Read in English](#-welcome-to-domain-system-cockpit-)
+# 📚 Wiki Oficial do Domain System (v2.8.3)
+
+> 🇧🇷 [Ler em Português](#-visão-geral-e-boas-vindas) | 🇺🇸 [Read in English](#-english-overview--welcome)  
+> 🌐 **Documentação Online:** [https://hadelrachid.github.io/domain-system/](https://hadelrachid.github.io/domain-system/)  
+> 💻 **Repositório GitHub:** [https://github.com/hadelrachid/domain-system](https://github.com/hadelrachid/domain-system)
 
 ---
 
-# 🇧🇷 Bem-vindo ao Domain-System (Cockpit) 🚀
+# 🇧🇷 Visão Geral e Boas-Vindas
 
-O **Domain-System** não é apenas um sistema de sistema. Ele é um autêntico **Sistema Operacional Web** (CMS / Framework Universal). O "pacote de sistema médica" é apenas um exemplo do que ele pode rodar. É uma plataforma **Event-Driven (Orientada a Eventos)** altamente modular, resiliente e desenhada sob os rigorosos princípios da arquitetura **SOLID**. 
+Olá! Seja muito bem-vindo à documentação oficial do **Domain System**.
 
-Inspirado nas engrenagens de grandes ecossistemas (como o WordPress e sistemas operacionais de missão crítica), o projeto foi concebido para ser altamente escalável, permitindo que componentes sejam conectados ou desconectados em tempo real sem afetar o núcleo do sistema.
+Eu sou o Hadel, desenvolvedor autodidata. Criei este projeto porque cansei de ver sistemas pesados que exigem servidores caros e dezenas de plugins de terceiros só para colocar uma loja ou uma escola online para rodar.
 
----
-
-## 🏛️ Arquitetura em Camadas
-
-A arquitetura do Domain-System é dividida em três pilares principais:
-
-### 1. O Kernel (SystemAdmin) e o Event Dispatcher
-No coração do sistema, não existe regra de negócio (usuários, Prontuários, Finanças). O Kernel atua puramente como um **Sistema Operacional**. Sua principal ferramenta é o **Event Dispatcher** (Despachante de Eventos).
-- O Kernel não chama os módulos. Ele apenas "grita" eventos no sistema (ex: `router.register`, `admin.menu`, `appointment.created`).
-- Os módulos (Plugins), que estão "escutando" essas frequências, reagem e injetam seus dados no Kernel. Isso garante **desacoplamento absoluto**.
-
-### 2. O Ecossistema de Plugins (Módulos)
-Cada funcionalidade do sistema (Triagem, WhatsApp, Prontuários, Jurídico) é um **Plugin**. 
-Os plugins são independentes, injetam suas próprias rotas, menus e escutam eventos do Kernel.
-- **Injeção de Dependências (DIP):** Os módulos usam Containers e Contratos (Interfaces) para realizar o "trabalho sujo" com o banco de dados via Padrão Repository (Ex: `WhatsAppProviderInterface`). O controlador nunca toca no banco de dados diretamente.
-
-### 3. A Régua de Extensão (Plugin Pack)
-Pensando na escalabilidade ilimitada, o sistema adotou a filosofia da "Régua de Extensão" (Hub). Em vez de entupir o Menu Principal do Kernel com dezenas de botões, o sistema prevê "Pacotes" (como o `clinic_pack`). O Pacote se conecta ao Kernel e, por sua vez, fornece *sub-tomadas* para os módulos administradors (administradors, usuários, Histórico), organizando tudo em submenus elegantes.
+O Domain System foi feito em **PHP 8.2 puro**, ocupa míseros **~30 MB de espaço em disco** e consome cerca de **~5 MB de memória RAM** por requisição. Ele roda suave até na hospedagem compartilhada mais simples.
 
 ---
 
-## 🛡️ Resiliência e Segurança (Missão Crítica)
+## 🏛️ Os Três Pilares da Plataforma
 
-Como um sistema de saúde lida com dados críticos, implementamos ferramentas de proteção em nível de engenharia avançada:
+Para manter tudo rápido, fácil de atualizar e sem misturar as coisas, dividimos o projeto em 3 partes:
 
-### O Disjuntor (Circuit Breaker)
-Se um plugin sofre um erro fatal (Ex: estouro de memória ou dependência corrompida), o sistema não tela branco. O **Disjuntor** entra em ação, captura o *Fatal Error*, joga o erro para o Painel de Supervisão e **Desativa o plugin problemático automaticamente**, permitindo que o resto do hospital continue funcionando perfeitamente.
-- **Efeito Cascata:** Se o módulo "usuários" depender do módulo "Auth", e o "Auth" cair, o disjuntor entende a árvore de dependências e ejeta o "usuários" em cascata, salvando o boot do servidor.
-
-### A Escotilha de Emergência (Emergency Hatch)
-Caso uma falha de energia ocorra no núcleo de segurança (`Auth`), ativando o Disjuntor, os administradores não ficam trancados para fora. O Kernel ativa a **Rota de Fuga**. Ao acessar a URL, uma tela de terminal verde de emergência se abre, solicitando a `APP_KEY` do servidor, permitindo acesso provisório (Modo de Segurança) para o administrador religar os disjuntores.
-
-### O Porteiro Global (ACL Centralizado)
-Para manter os princípios **SOLID** (Single Responsibility Principle) e evitar código espaguete, os Controladores do sistema não verificam senhas nem cargos de usuários. A segurança é delegada 100% ao **Router (Roteador)**. O Roteador age como um Porteiro Global:
-- Você declara de forma elegante na rota: `['admin', 'doctor']`.
-- Se uma recepcionista tentar acessar, o Roteador cria uma barreira (Gatekeeper) e ejeta o usuário antes mesmo do Controlador e da Memória entrarem em ação.
+1. **O Núcleo (Domain-System Cockpit OS):**  
+   O alicerce da casa. Contém o motor central (rotas, injeção de dependências, segurança e painel administrativo).
+2. **Plugins Agregados ([domain-system-plugins](https://github.com/hadelrachid/domain-system-plugins)):**  
+   Onde moram os módulos de aplicação como o **DomainDrop** (dropshipping AliExpress), o **DomainCommerce** (pagamentos Pix e cartões) e o **Academy LMS** (cursos e aulas). Você instala e atualiza com 1 clique direto pelo painel de controle.
+3. **Temas ([domain-system-themes](https://github.com/hadelrachid/domain-system-themes)):**  
+   Onde ficam os visuais prontos, como o tema oficial **RachidD Store** v1.0.0.
 
 ---
 
-## 📖 Como navegar (Links e Documentação Oficial)
-A documentação principal do sistema evoluiu e agora está centralizada em nossa pasta `docs/`. Recomendamos fortemente a leitura da arquitetura **OS 2.0**:
+## 🤝 O Papel da I.A. e o Chamado à Comunidade
 
-- 🚀 **[Guia Interativo de Extensões (Temas e Plugins)](../docs/tutorial-dev.html)** - O novo padrão de Injeção de Dependências.
-- 📜 **[Manifesto do Contrato do Sistema](../docs/01-o-contrato-do-sistema.html)** - Por que abandonamos o Padrão WordPress.
-- 🤖 **[O Ciclo de Confiança Verificável (IA)](../docs/architecture/01-ciclo-de-confianca-verificavel.html)** - Como preparamos o terreno para a Inteligência Artificial.
-- ⚡ **[O Disjuntor (Circuit Breaker)](Disjuntor-Circuit-Breaker.md)**
-- 🚪 **[A Escotilha de Emergência](Emergency-Hatch.md)**
-- 🛑 **[O Porteiro Global (ACL)](Global-Gatekeeper.md)**
+Como programo sozinho na maior parte do tempo, uso inteligências artificiais como assistentes de bancada para caçar falhas de lógica, riscos de concorrência e brechas de segurança. Hoje o sistema conta com mais de **760 testes automatizados no PHPUnit** e mais de **4.590 asserções**.
 
----
+Ainda assim, **nada substitui o olhar atento, o bom senso e a bagagem de programadores humanos reais**.
 
-The **Domain-System** is not just a clinic management system. It is a genuine **Web Operating System** (Universal CMS / Framework). The "clinic pack" is just one example of what it can run. It is a highly modular, resilient, **Event-Driven** platform designed under strict **SOLID** architecture principles.
-
-Inspired by the gears of large ecosystems (such as WordPress and mission-critical operating systems), the project was designed to be highly scalable, allowing components to be plugged in or unplugged in real-time without affecting the system's core.
+Esta Wiki e o código estão de portas abertas para você:
+- **Testar e auditar:** Tente encontrar brechas, aponte inconsistências e nos ajude a blindar o sistema.
+- **Simplificar o código:** Ajude a manter tudo direto e gostoso de mexer.
+- **Criar extensões:** Crie novos plugins e temas visuais leves.
 
 ---
 
-## 🏛️ Layered Architecture
+## 🚀 Guias Passo a Passo
 
-The architecture of the Domain-System is divided into three main pillars:
-
-### 1. The Kernel (SystemAdmin) and Event Dispatcher
-At the heart of the system, there are no business rules (Patients, Medical Records, Finances). The Kernel acts purely as an **Operating System**. Its main tool is the **Event Dispatcher**.
-- The Kernel does not directly call modules. It simply "shouts" events into the system (e.g., `router.register`, `admin.menu`, `appointment.created`).
-- The modules (Plugins), which are "listening" to these frequencies, react and inject their data into the Kernel. This ensures **absolute decoupling**.
-
-### 2. The Plugin Ecosystem (Modules)
-Every system feature (Triage, WhatsApp, Medical Records, Legal) is a **Plugin**.
-Plugins are independent—they inject their own routes, menus, and listen to Kernel events.
-- **Dependency Injection (DIP):** The modules use Containers and Contracts (Interfaces) to do the "dirty work" with the database via the Repository Pattern (e.g., `WhatsAppProviderInterface`). The controller never touches the database directly.
-
-### 3. The Extension Cord (Plugin Pack)
-Thinking about unlimited scalability, the system adopted the "Extension Cord" (Hub) philosophy. Instead of cluttering the Kernel's Main Menu with dozens of buttons, the system anticipates "Packs" (like the `clinic_pack`). The Pack connects to the Kernel and, in turn, provides *sub-sockets* for medical submodules (Doctors, Patients, History), elegantly organizing everything into submenus.
+* 🧩 **[Como Criar um Plugin do Zero](Criando-Plugins)** — Crie sua primeira extensão em minutos com rotas, menu no admin e banco de dados.
+* 🎨 **[Como Criar um Tema Visual](Criando-Temas)** — Construa layouts rápidos e responsivos usando PHP puro e HTML.
+* 🔄 **[Atualizações com 1 Clique](Atualizacoes)** — Como funciona a atualização do Core e o atualizador de plugins estilo WordPress.
+* 📐 **[Política de Versionamento SemVer](Versionamento)** — Como funciona a numeração de versões (MAJOR.MINOR.PATCH) nos 3 pilares.
+* ⚡ **[Disjuntor de Segurança (Circuit Breaker)](Disjuntor-Circuit-Breaker)** — Como o sistema desliga plugins com erro para nunca derrubar seu site em produção.
+* 📦 **[DomainDrop (Dropshipping)](DomainDrop)** — Entenda o motor de importação, mineração de ofertas 24h e rastreio.
+* 🏗️ **[Flex Builder (Construtor Visual)](Flex-Builder)** — Como montar páginas arrastando blocos em uma grade de 12 colunas.
+* 🛡️ **[Controle de Acessos e Permissões](Global-Gatekeeper)** — Segurança por cargos, permissões e 2FA.
+* 🚨 **[Modo de Emergência](Emergency-Hatch)** — Procedimento seguro para recuperar acesso ao painel caso perca a senha.
 
 ---
 
-## 🛡️ Resiliency and Security (Mission Critical)
+## 📖 Documentação Interativa & Arquitetura Oficial
 
-Because a healthcare system handles critical data, we implemented advanced engineering protection tools:
+Além dos guias desta Wiki, você pode explorar a documentação técnica interativa oficial:
 
-### The Circuit Breaker
-If a plugin suffers a fatal error (e.g., memory overflow or corrupted dependency), the system doesn't throw a white screen. The **Circuit Breaker** steps in, catches the *Fatal Error*, logs it to the Supervision Panel, and **automatically deactivates the problematic plugin**, allowing the rest of the hospital to continue operating perfectly.
-- **Cascade Effect:** If the "Patients" module relies on the "Auth" module, and "Auth" crashes, the circuit breaker understands the dependency tree and cascades the ejection of "Patients" to save the server boot.
-
-### The Emergency Hatch
-If a power failure occurs in the security core (`Auth`), triggering the Circuit Breaker, administrators aren't locked out. The Kernel activates the **Escape Route**. By accessing the URL, an emergency green terminal screen opens, requesting the server's `APP_KEY`, allowing provisional access (Safe Mode) for the administrator to reset the breakers.
-
-### The Global Gatekeeper (Centralized ACL)
-To maintain **SOLID** principles (Single Responsibility Principle) and avoid spaghetti code, the system's Controllers do not verify passwords or user roles. Security is delegated 100% to the **Router**. The Router acts as a Global Gatekeeper:
-- You elegantly declare it in the route: `['admin', 'doctor']`.
-- If a receptionist tries to access it, the Router creates a barrier (Gatekeeper) and ejects the user before the Controller and Memory even step into action.
+* 🚀 **[Guia Interativo de Extensões (Temas e Plugins)](https://hadelrachid.github.io/domain-system/tutorial-dev.html)** — Guia visual com injeção de dependências e exemplos práticos.
+* 📜 **[Manifesto do Contrato do Sistema](https://hadelrachid.github.io/domain-system/01-o-contrato-do-sistema.html)** — A arquitetura de desacoplamento e governança de contratos.
+* 🤖 **[O Ciclo de Confiança Verificável (IA)](https://hadelrachid.github.io/domain-system/architecture/01-ciclo-de-confianca-verificavel.html)** — Como a arquitetura foi desenhada para validação contínua e testes automatizados.
 
 ---
 
-## 📖 How to navigate (Links and Official Docs)
-The main system documentation has evolved and is now centralized in our `docs/` folder. We strongly recommend reading about the **OS 2.0** architecture:
+<br>
 
-- 🚀 **[Interactive Extension Guide (Themes & Plugins)](../docs/tutorial-dev.html)** - The new Dependency Injection standard.
-- 📜 **[System Contract Manifesto](../docs/01-o-contrato-do-sistema.html)** - Why we abandoned the WordPress Pattern.
-- 🤖 **[The Verifiable Trust Cycle (AI)](../docs/architecture/01-ciclo-de-confianca-verificavel.html)** - How we paved the way for Artificial Intelligence.
-- ⚡ **[The Circuit Breaker](Disjuntor-Circuit-Breaker.md)**
-- 🚪 **[The Emergency Hatch](Emergency-Hatch.md)**
-- 🛑 **[The Global Gatekeeper (ACL)](Global-Gatekeeper.md)**
+# 🇺🇸 English Overview & Welcome
 
+Welcome to the official documentation for **Domain System**.
+
+Domain System is a lightweight, high-performance web operating platform written in modern, strictly typed **PHP 8.2+**. It is designed from the ground up to solve common web hurdles: zero bloated vendor dependencies, fast database access (SQLite or MySQL), and real-time fault isolation.
+
+### 🏛️ The Three Pillars
+1. **Core Operating System (`domain-system`):** The rock-solid, bloat-free foundation.
+2. **Decoupled Business Plugins (`domain-system-plugins`):** Autonomous e-commerce, dropshipping, and course apps.
+3. **Decoupled Storefront Themes (`domain-system-themes`):** Fast visual themes like the official `rachidd_store`.
+
+Explore the guides above or clone the repository to run it locally in under two minutes!
